@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --background: #f2eee5;
+  --foreground: #20231f;
+  --primary: #1d2521;
+  --primary-foreground: #f2eee5;
+  --secondary: #3e4740;
+  --secondary-foreground: #f2eee5;
+  --accent: #a6533b;
   --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
-  --card: #ffffff;
-  --radius: 12px;
+  --highlight: #c5a46d;
+  --highlight-foreground: #1d2521;
+  --muted: #e5ded1;
+  --muted-foreground: #77766f;
+  --border: #cfc8bb;
+  --ring: #a6533b;
+  --card: #fbfaf6;
+  --radius: 4px;
 }
 
 @theme inline {
@@ -21,23 +24,36 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
   --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --font-heading: var(--font-manrope);
+  --font-display: var(--font-playfair);
+  --radius-lg: 4px;
+  --radius-xl: 4px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-heading {
+  font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
 @keyframes accordion-down {
@@ -68,4 +84,30 @@ html {
 
 body {
   overflow-x: hidden;
+}
+
+/* Subtle paper texture — extremely restrained */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
+}
+
+.catalog-underline {
+  position: relative;
+}
+
+.catalog-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.catalog-underline.active::after,
+.catalog-underline:hover::after {
+  transform: scaleX(1);
 }

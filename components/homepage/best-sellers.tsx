@@ -1,49 +1,71 @@
 "use client";
 
-import { useState } from "react";
-import { bestSellerTabs, homepageBestsellerSlugs } from "@/data/homepage";
-import { getBestsellerProducts, getProductsBySlugs } from "@/data/products";
+import Image from "next/image";
+import Link from "next/link";
+import { bestSellerLayout } from "@/data/homepage";
+import { getProductBySlug } from "@/data/products";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { ProductCard } from "@/components/product/product-card";
-import { cn } from "@/lib/utils";
+import { formatPrice, calculateDiscount } from "@/lib/format";
+import { StarRating } from "@/components/ui/star-rating";
 
 export function BestSellers() {
-  const [activeTab, setActiveTab] = useState("all");
-  const curatedBestsellers = getProductsBySlugs(homepageBestsellerSlugs);
-  const bestsellers = getBestsellerProducts();
+  const heroProduct = getProductBySlug(bestSellerLayout.heroProduct);
+  const products = bestSellerLayout.products
+    .map((slug) => getProductBySlug(slug))
+    .filter(Boolean);
 
-  const filtered =
-    activeTab === "all"
-      ? curatedBestsellers
-      : bestsellers.filter((p) => p.categorySlug === activeTab).slice(0, 4);
+  if (!heroProduct) return null;
+
+  const hasDiscount = heroProduct.salePrice && heroProduct.salePrice < heroProduct.price;
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="border-b border-border bg-card py-16 md:py-20">
       <Container>
-        <SectionHeading title="Best Sellers" viewMoreLink="/best-sellers" />
-
-        <div className="mb-8 flex flex-wrap gap-2">
-          {bestSellerTabs.map((tab) => (
-            <button
-              key={tab.slug}
-              onClick={() => setActiveTab(tab.slug)}
-              className={cn(
-                "rounded-full px-5 py-2 text-sm font-medium transition-colors",
-                activeTab === tab.slug
-                  ? "bg-primary text-white"
-                  : "bg-muted text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="mb-12">
+          <h2 className="font-heading text-2xl font-semibold tracking-wide text-primary md:text-3xl">
+            Most Collected
+          </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="grid gap-5 md:grid-cols-12">
+          {/* Large feature product */}
+          <Link
+            href={`/product/${heroProduct.slug}`}
+            className="group relative overflow-hidden border border-border md:col-span-6 lg:col-span-5"
+          >
+            <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[480px]">
+              <Image
+                src={heroProduct.images[0]}
+                alt={heroProduct.name}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="45vw"
+              />
+            </div>
+            <div className="border-t border-border bg-background p-6">
+              <h3 className="font-heading text-lg font-medium text-primary">{heroProduct.name}</h3>
+              <StarRating rating={heroProduct.rating} reviews={heroProduct.reviews} className="mt-2" />
+              <div className="mt-2 flex items-center gap-2">
+                {hasDiscount ? (
+                  <>
+                    <span className="font-semibold text-accent">{formatPrice(heroProduct.salePrice!)}</span>
+                    <span className="text-sm text-muted-foreground line-through">{formatPrice(heroProduct.price)}</span>
+                    <span className="text-xs text-accent">-{calculateDiscount(heroProduct.price, heroProduct.salePrice!)}%</span>
+                  </>
+                ) : (
+                  <span className="font-semibold">{formatPrice(heroProduct.price)}</span>
+                )}
+              </div>
+            </div>
+          </Link>
+
+          {/* Four smaller products */}
+          <div className="grid grid-cols-2 gap-4 md:col-span-6 lg:col-span-7 lg:grid-cols-2 lg:gap-5">
+            {products.map((product) => product && (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
       </Container>
     </section>

@@ -1,143 +1,122 @@
 import {
   Feature,
   HeroSlide,
-  PromoBanner,
 } from "@/types";
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    headline: "THINGS\nWORTH\nKEEPING.",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "A considered collection of useful products, everyday essentials and unexpected finds.",
+    ctaText: "EXPLORE THE COLLECTION",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "NEW ARRIVALS",
+    secondaryCtaLink: "/new-arrivals",
   },
 ];
 
-export const features: Feature[] = [
+export const estateStatement = {
+  heading: "GOOD THINGS\nDESERVE\nA SECOND LOOK.",
+  description:
+    "Discover useful objects, everyday upgrades and unexpected finds selected for people who appreciate the details.",
+};
+
+export const whyEstateFeatures: Feature[] = [
   {
     id: "1",
-    icon: "truck",
-    title: "Fast Shipping",
-    description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
+    icon: "eye",
+    title: "Thoughtfully Selected",
+    description: "Every item chosen for quality, usefulness, and lasting appeal.",
   },
   {
     id: "2",
-    icon: "shield",
-    title: "Secure Checkout",
-    description: "Your payment information is protected with industry-standard encryption.",
+    icon: "tag",
+    title: "Fair Everyday Prices",
+    description: "Premium curation without the premium markup. Good value, always.",
   },
   {
     id: "3",
-    icon: "rotate",
-    title: "Easy Returns",
-    description: "Hassle-free 30-day returns on most items. We make it simple.",
+    icon: "cart",
+    title: "Easy Shopping",
+    description: "Simple browsing, secure checkout, and straightforward returns.",
   },
   {
     id: "4",
-    icon: "headphones",
-    title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
-  },
-  {
-    id: "5",
-    icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    icon: "sparkle",
+    title: "Always Something Interesting",
+    description: "Fresh arrivals and unexpected finds added to the catalog regularly.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
+export const estateSaleProduct = "arc-brass-floor-lamp";
+
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
+  "leather-weekender-bag",
+  "arc-brass-floor-lamp",
   "electric-kettle",
-  "air-fryer",
   "dog-bed",
   "bath-towel-set",
-  "sunglasses-classic",
+  "air-fryer",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
-  "bath-towel-set",
-  "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
+  "merino-wool-throw",
+  "cast-iron-dutch-oven",
+  "waxed-canvas-tote",
+  "packable-rain-jacket",
   "dog-bed",
-  "electric-kettle",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "merino-wool-throw",
+  "ceramic-pour-over-set",
+  "cast-iron-dutch-oven",
+  "leather-journal-pen-set",
 ] as const;
+
+export const homepageFeaturedLayout = {
+  lifestyleImage: "/banners/featured.jpg",
+  heroProduct: "merino-wool-throw",
+  secondaryProducts: ["ceramic-pour-over-set", "cast-iron-dutch-oven"],
+  smallProduct: "leather-journal-pen-set",
+  editorialText:
+    "A few things selected for the season ahead — objects that earn their place in a well-considered home.",
+};
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "ceramic-pour-over-set",
+  "portable-espresso-maker",
+  "silk-sleep-set",
+  "window-cat-perch",
+  "montessori-sensory-board",
+  "organic-cotton-swaddle-set",
+  "rosehip-facial-oil",
 ] as const;
 
-export const promotionalBanner: PromoBanner = {
-  id: "1",
-  title: "Upgrade Your Everyday Living",
-  description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
-  buttonText: "Shop Deals",
-  buttonLink: "/shop?sale=true",
-  image: "/banners/featured.jpg",
-};
-
-export const aboutSection = {
-  title: "Shopping Made Easy.",
-  description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
-  checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+export const curatorsPicks = {
+  heroProduct: "leather-weekender-bag",
+  portraitImage: "/banners/about.jpg",
+  products: ["brass-mantel-clock", "beeswax-candle-collection", "bamboo-cutting-board-trio"],
+  notes: [
+    "The weekender that ages with every trip.",
+    "A clock that marks time with quiet elegance.",
+    "Candles that turn any evening into an occasion.",
   ],
-  buttonText: "Learn More About Us",
-  buttonLink: "/about",
-  image: "/banners/about.jpg",
 };
 
-export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
-  bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+export const bestSellerLayout = {
+  heroProduct: "cast-iron-dutch-oven",
+  products: ["merino-wool-throw", "waxed-canvas-tote", "packable-rain-jacket", "dog-bed"],
 };
-
-export const bestSellerTabs = [
-  { label: "All", slug: "all" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
-];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
-  placeholder: "Enter your email address",
+  title: "GET THE NEXT\nVOLUME.",
+  description: "New arrivals, curated finds and occasional offers, delivered without the clutter.",
+  placeholder: "Your email address",
   buttonText: "Subscribe",
 };
 

@@ -1,5 +1,5 @@
 /**
- * Downloads unique Unsplash images for AAM Partners LLC marketplace.
+ * Downloads unique Unsplash images for Estate Services LLC marketplace.
  * Hero, categories, banners, products (×2), and review photos.
  */
 import fs from "fs";
@@ -224,36 +224,40 @@ const CATEGORY_SLUG_POOL = {
   "baby-products": POOLS.baby,
   "toys-games": POOLS.toys,
   "health-wellness": POOLS.health,
+  outdoor: POOLS.sports,
+  travel: POOLS.lifestyle,
+  storage: POOLS.homeKitchen,
+  lighting: POOLS.lifestyle,
 };
 
 /** Explicit primary image per product slug for visual relevance */
 const PRODUCT_PRIMARY = {
-  "wireless-earbuds": "photo-1590658268037-6bf12165a509",
-  "bluetooth-speaker": "photo-1608043152269-423dbba4e7e1",
-  "smart-power-strip": "photo-1625728744080-077785a06511",
   "electric-kettle": "photo-1585515320310-259814833e95",
-  "air-fryer": "photo-1585515680365-986b5a5d267a",
-  "coffee-grinder": "photo-1517668808822-9ebb02f2a0e6",
   "bath-towel-set": "photo-1584622650111-993a426fbf0a",
-  "shower-caddy-organizer": "photo-1616486338812-3dadae4b4ace",
-  "kids-learning-tablet": "photo-1503454535920-2a2bab2645a2",
-  "stem-robot-kit": "photo-1558068710-1c8e0857584f",
   "dog-bed": "photo-1583511655852-d21ac8a622af",
-  "pet-food-storage": "photo-1601758228041-f3b2795255f1",
-  "vitamin-c-serum-set": "photo-1620916566561-42b1d7f8d5b3",
-  "hair-care-bundle": "photo-1522335780783-8b0812a2bb33",
-  "yoga-mat": "photo-1592432670736-3299669ea351",
-  "resistance-bands-set": "photo-1571019614242-c5c5dee9f50b",
-  "standing-desk-lamp": "photo-1507003211169-0a1dd7228f2d",
-  "ergonomic-mouse-pad": "photo-1497366216548-37526070297c",
-  "leather-wallet": "photo-1527864550417-8fd665563061",
-  "sunglasses-classic": "photo-1572635196237-14bfbfe68983",
-  "baby-monitor": "photo-1555252337-59f4fe5e5c77",
-  "soft-plush-blanket": "photo-1519689680058-324335c77eba",
+  "air-fryer": "photo-1585515680365-986b5a5d267a",
   "building-blocks-set": "photo-1587654780291-39c9404d746b",
-  "board-game-family": "photo-1611892440509-7a25aafad115",
-  "foam-roller": "photo-1601925265168-242426a8c117",
-  "essential-oil-diffuser": "photo-1608571428392-a4c1a89f9949",
+  "ceramic-pour-over-set": "photo-1517668808822-9ebb02f2a0e6",
+  "seagrass-storage-baskets": "photo-1558618666-fcd25c85cd64",
+  "brass-mantel-clock": "photo-1563861826100-9a088b1a1238",
+  "merino-wool-throw": "photo-1616628188855-8c7a03445b07",
+  "portable-espresso-maker": "photo-1495474472283-4d089bc0a663",
+  "leather-weekender-bag": "photo-1553062407-98eeb64c6a62",
+  "enamel-camp-mug-set": "photo-1514228742584-18658115a286",
+  "packable-rain-jacket": "photo-1544966503-7cc5ac882d5f",
+  "cast-iron-dutch-oven": "photo-1578662996442-48f60103fc96",
+  "bamboo-cutting-board-trio": "photo-1556909114-f6e7ad7d5046",
+  "silk-sleep-set": "photo-1522771739844-6a9f6d5fef1f",
+  "beeswax-candle-collection": "photo-1602603154202-0b3b0b3b0b3b",
+  "arc-brass-floor-lamp": "photo-1507003211169-0a1dd7228f2d",
+  "smart-home-hub-mini": "photo-1558009209-67b931adfe04",
+  "window-cat-perch": "photo-1514889589177-4d4d4d4d4d4d",
+  "montessori-sensory-board": "photo-1503454535920-2a2bab2645a2",
+  "cork-yoga-block-set": "photo-1592432670736-3299669ea351",
+  "leather-journal-pen-set": "photo-1455390582261-044cdead277a",
+  "waxed-canvas-tote": "photo-1591561954557-26941169b49a",
+  "organic-cotton-swaddle-set": "photo-1519689680058-324335c77eba",
+  "rosehip-facial-oil": "photo-1620916566561-42b1d7f8d5b3",
 };
 
 const CATEGORY_IMAGES = {
@@ -269,6 +273,10 @@ const CATEGORY_IMAGES = {
   "baby-products": "photo-1515488042361-ee00e5178171",
   "toys-games": "photo-1558068710-1c8e0857584f",
   "health-wellness": "photo-1506126613408-eca07ce68773",
+  outdoor: "photo-1504280390367-361c6d9d38bc",
+  travel: "photo-1488646953014-85cb44e25828",
+  storage: "photo-1558618666-fcd25c85cd64",
+  lighting: "photo-1507003211169-0a1dd7228f2d",
 };
 
 function unsplashUrl(photoId, width) {
@@ -334,7 +342,7 @@ function buildTargets() {
 
 async function download(url) {
   const res = await fetch(url, {
-    headers: { "User-Agent": "AAMPartnersLLC/1.0 (image-setup)" },
+    headers: { "User-Agent": "EstateServicesLLC/1.0 (image-setup)" },
     redirect: "follow",
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

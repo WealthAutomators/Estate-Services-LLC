@@ -9,24 +9,24 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 const DEMO_ORDERS: Record<string, { status: string; date: string; items: string; carrier: string; tracking: string }> = {
-  "OC-100234": {
+  "ES-100234": {
     status: "Delivered",
     date: "June 28, 2026",
-    items: "Luxury Cotton Bath Towel Set × 1",
+    items: "Luxury Bath Towel Set × 1",
     carrier: "UPS",
     tracking: "1Z999AA10123456784",
   },
-  "OC-100567": {
+  "ES-100567": {
     status: "In Transit",
     date: "July 1, 2026",
-    items: "Plush Hooded Bathrobe × 1, Coastal Stripe Beach Towel × 2",
+    items: "Merino Wool Throw Blanket × 1, Ceramic Pour-Over Coffee Set × 1",
     carrier: "USPS",
     tracking: "9400111899562345678901",
   },
-  "OC-100891": {
+  "ES-100891": {
     status: "Processing",
     date: "July 2, 2026",
-    items: "Microfiber Cleaning Cloth Set × 2",
+    items: "Waxed Canvas Market Tote × 1",
     carrier: "—",
     tracking: "—",
   },
